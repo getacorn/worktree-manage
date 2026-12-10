@@ -1,0 +1,3 @@
+# The SDK's own dependency on acorn-plugin-types isn't on npm. Point it at the packed copy.
+overrides:
+  acorn-plugin-types: file:packs/acorn-plugin-types-1.0.0.tgz
