@@ -1,0 +1,36 @@
+{
+  "name": "acorn-worktree-manage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Every git worktree on an acorn node, with its changes and its task, and a safe way to remove it.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "acorn-plugin.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "pnpm build:node && pnpm build:client && cp acorn-plugin.json dist/",
+    "build:node": "vite build --config vite.node.config.mts",
+    "build:client": "vite build --config vite.client.config.mts",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "acorn-plugin-sdk": "file:../acorn/packages/plugin-sdk",
+    "solid-js": "^1.9.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "acorn-plugin-types": "file:../acorn/packages/plugin-types",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-solid": "^2.11.12",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=22.18 <23 || >=24.4"
+  }
+}

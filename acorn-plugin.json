@@ -1,0 +1,43 @@
+{
+  "$schema": "https://acorn.sh/schemas/acorn-plugin.schema.json",
+  "id": "worktree-manager",
+  "name": "Worktree manager",
+  "version": "0.1.0",
+  "baseline": "acorn-1",
+  "apiVersion": "2",
+  "node": "./node.js",
+  "client": "./client.js",
+  "permissions": {
+    "api": [
+      "core.tasks:read",
+      "core.tasks:write"
+    ],
+    "events": [],
+    "node": {
+      "core": [
+        "git",
+        "tasks",
+        "projects:read"
+      ],
+      "capabilities": [],
+      "secrets": false,
+      "exec": false,
+      "net": []
+    }
+  },
+  "contributions": {
+    "sources": [
+      {
+        "id": "worktrees",
+        "label": "Worktrees",
+        "glyph": "folder-git-2",
+        "order": 85,
+        "requiresGitProject": true,
+        "tree": {
+          "list": "list",
+          "detail": "detail"
+        }
+      }
+    ]
+  }
+}
