@@ -32,9 +32,10 @@ source flag, and the collapsed and padded forms of a tree-drawn rail source. All
 `main`. An older acorn still loads the plugin. It shows the rail icon in every workspace and the
 **Open task** button reports an error.
 
-The two file dependencies in `package.json` point at `../acorn/packages/plugin-sdk` and
-`../acorn/packages/plugin-types`. Run `pnpm build` in each of those folders before `pnpm install`
-here, because the plugin bundles their built output.
+`acorn-plugin-sdk` and `acorn-plugin-types` aren't on npm, so `packs/` holds packed copies of
+both, at SDK 1.3.0. To move to a newer SDK, pack both from an Acorn checkout with
+`pnpm --filter acorn-plugin-sdk pack` and `pnpm --filter acorn-plugin-types pack`, replace the files in
+`packs/`, and update the file names in `package.json` and `pnpm-workspace.yaml`. Then run `pnpm install`.
 
 ## Build and install
 
